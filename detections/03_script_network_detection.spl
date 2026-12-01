@@ -1,0 +1,12 @@
+index=main source="*Sysmon*"
+| rex field=_raw "<EventID>(?<EventID>\d+)</EventID>"
+| search EventID=3
+| rex field=_raw "<Data Name='Image'>(?<Image>[^<]+)</Data>"
+| rex field=_raw "<Data Name='User'>(?<User>[^<]+)</Data>"
+| rex field=_raw "<Data Name='DestinationIp'>(?<DestinationIp>[^<]+)</Data>"
+| rex field=_raw "<Data Name='DestinationPort'>(?<DestinationPort>[^<]+)</Data>"
+| rex field=_raw "<Data Name='Protocol'>(?<Protocol>[^<]+)</Data>"
+| where match(Image,"(?i)(powershell|pwsh|wscript|cscript|mshta)\.exe$$")
+| eval Severity="Medium"
+| table _time host User Image DestinationIp DestinationPort Protocol Severity
+| sort - _time

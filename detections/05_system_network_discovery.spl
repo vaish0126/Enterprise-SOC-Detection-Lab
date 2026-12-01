@@ -1,0 +1,13 @@
+index=main source="*Sysmon*"
+| rex field=_raw "<EventID>(?<EventID>\d+)</EventID>"
+| search EventID=1
+| rex field=_raw "<Data Name='Image'>(?<Image>[^<]+)</Data>"
+| rex field=_raw "<Data Name='CommandLine'>(?<CommandLine>[^<]+)</Data>"
+| rex field=_raw "<Data Name='User'>(?<User>[^<]+)</Data>"
+| rex field=_raw "<Data Name='ParentImage'>(?<ParentImage>[^<]+)</Data>"
+| where match(Image,"(?i)(systeminfo|ipconfig|netstat)\.exe$$")
+| eval Severity="Medium"
+| eval MITRE_Technique=case(match(Image,"(?i)systeminfo\.exe$$"),"T1082",match(Image,"(?i)ipconfig\.exe$$"),"T1016",match(Image,"(?i)netstat\.exe$$"),"T1049")
+| eval Detection_Name="Suspicious System and Network Discovery"
+| table _time host User Image CommandLine ParentImage Severity MITRE_Technique Detection_Name
+| sort - _time

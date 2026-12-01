@@ -1,0 +1,14 @@
+index=main source="*Sysmon*"
+| rex field=_raw "<EventID>(?<EventID>\d+)</EventID>"
+| search EventID=1
+| rex field=_raw "<Data Name='Image'>(?<Image>[^<]+)</Data>"
+| rex field=_raw "<Data Name='ParentImage'>(?<ParentImage>[^<]+)</Data>"
+| rex field=_raw "<Data Name='CommandLine'>(?<CommandLine>[^<]+)</Data>"
+| rex field=_raw "<Data Name='User'>(?<User>[^<]+)</Data>"
+| where match(Image,"(?i)powershell\.exe$")
+| eval ExpectedSplunk=if(lower(Image)="c:\\program files\\splunkuniversalforwarder\\bin\\splunk-powershell.exe" AND lower(ParentImage)="c:\\program files\\splunkuniversalforwarder\\bin\\splunkd.exe",1,0)
+| where ExpectedSplunk=0
+| eval Severity="Medium"
+| eval MITRE_Technique="T1059.001"
+| table _time host User Image CommandLine ParentImage Severity MITRE_Technique
+| sort - _time

@@ -1,0 +1,345 @@
+<dashboard version="1.1" theme="dark">
+  <label>Enterprise SOC Monitoring Dashboard</label>
+  <description>Security monitoring, threat detection, and incident investigation using Splunk SIEM and Windows Sysmon.</description>
+  <row>
+    <panel>
+      <title>Total Sysmon Events</title>
+      <single>
+        <search>
+          <query>index=main source="*Sysmon*"
+| stats count as Total_Sysmon_Events</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="numberPrecision">0</option>
+        <option name="rangeColors">["0x53a051", "0x0877a6", "0xf8be34", "0xf1813f", "0xdc4e41"]</option>
+        <option name="rangeValues">[0,30,70,100]</option>
+        <option name="showSparkline">1</option>
+        <option name="showTrendIndicator">1</option>
+        <option name="trellis.enabled">0</option>
+        <option name="trellis.scales.shared">1</option>
+        <option name="trellis.size">medium</option>
+        <option name="trendColorInterpretation">standard</option>
+        <option name="trendDisplayMode">absolute</option>
+        <option name="unitPosition">after</option>
+        <option name="useColors">0</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Total Process Creations</title>
+      <single>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| search EventID=1
+| stats count as Total_Process_Creations</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="numberPrecision">0</option>
+        <option name="rangeColors">["0x53a051", "0x0877a6", "0xf8be34", "0xf1813f", "0xdc4e41"]</option>
+        <option name="rangeValues">[0,30,70,100]</option>
+        <option name="showSparkline">1</option>
+        <option name="showTrendIndicator">1</option>
+        <option name="trellis.enabled">0</option>
+        <option name="trellis.scales.shared">1</option>
+        <option name="trellis.size">medium</option>
+        <option name="trendColorInterpretation">standard</option>
+        <option name="trendDisplayMode">absolute</option>
+        <option name="unitPosition">after</option>
+        <option name="useColors">0</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Total Network Connections</title>
+      <single>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| search EventID=3
+| stats count as Total_Network_Connections</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="numberPrecision">0</option>
+        <option name="rangeColors">["0x53a051", "0x0877a6", "0xf8be34", "0xf1813f", "0xdc4e41"]</option>
+        <option name="rangeValues">[0,30,70,100]</option>
+        <option name="showSparkline">1</option>
+        <option name="showTrendIndicator">1</option>
+        <option name="trellis.enabled">0</option>
+        <option name="trellis.scales.shared">1</option>
+        <option name="trellis.size">medium</option>
+        <option name="trendColorInterpretation">standard</option>
+        <option name="trendDisplayMode">absolute</option>
+        <option name="unitPosition">after</option>
+        <option name="useColors">0</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Security Events Over Time</title>
+      <chart>
+        <search>
+          <query>index=main source="*Sysmon*"
+| timechart span=1h count as Security_Events</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="charting.axisLabelsX.majorLabelStyle.overflowMode">ellipsisNone</option>
+        <option name="charting.axisLabelsX.majorLabelStyle.rotation">0</option>
+        <option name="charting.axisTitleX.visibility">visible</option>
+        <option name="charting.axisTitleY.visibility">visible</option>
+        <option name="charting.axisTitleY2.visibility">visible</option>
+        <option name="charting.axisX.abbreviation">none</option>
+        <option name="charting.axisX.scale">linear</option>
+        <option name="charting.axisY.abbreviation">none</option>
+        <option name="charting.axisY.scale">linear</option>
+        <option name="charting.axisY2.abbreviation">none</option>
+        <option name="charting.axisY2.enabled">0</option>
+        <option name="charting.axisY2.scale">inherit</option>
+        <option name="charting.chart">line</option>
+        <option name="charting.chart.bubbleMaximumSize">50</option>
+        <option name="charting.chart.bubbleMinimumSize">10</option>
+        <option name="charting.chart.bubbleSizeBy">area</option>
+        <option name="charting.chart.nullValueMode">gaps</option>
+        <option name="charting.chart.showDataLabels">none</option>
+        <option name="charting.chart.sliceCollapsingThreshold">0.01</option>
+        <option name="charting.chart.stackMode">default</option>
+        <option name="charting.chart.style">shiny</option>
+        <option name="charting.drilldown">none</option>
+        <option name="charting.layout.splitSeries">0</option>
+        <option name="charting.layout.splitSeries.allowIndependentYRanges">0</option>
+        <option name="charting.legend.labelStyle.overflowMode">ellipsisMiddle</option>
+        <option name="charting.legend.mode">standard</option>
+        <option name="charting.legend.placement">right</option>
+        <option name="charting.lineWidth">2</option>
+        <option name="trellis.enabled">0</option>
+        <option name="trellis.scales.shared">1</option>
+        <option name="trellis.size">medium</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Sysmon Event Distribution</title>
+      <chart>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| stats count by EventID
+| sort - count</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="charting.axisLabelsX.majorLabelStyle.overflowMode">ellipsisNone</option>
+        <option name="charting.axisLabelsX.majorLabelStyle.rotation">0</option>
+        <option name="charting.axisTitleX.visibility">visible</option>
+        <option name="charting.axisTitleY.visibility">visible</option>
+        <option name="charting.axisTitleY2.visibility">visible</option>
+        <option name="charting.axisX.abbreviation">none</option>
+        <option name="charting.axisX.scale">linear</option>
+        <option name="charting.axisY.abbreviation">none</option>
+        <option name="charting.axisY.scale">linear</option>
+        <option name="charting.axisY2.abbreviation">none</option>
+        <option name="charting.axisY2.enabled">0</option>
+        <option name="charting.axisY2.scale">inherit</option>
+        <option name="charting.chart">pie</option>
+        <option name="charting.chart.bubbleMaximumSize">50</option>
+        <option name="charting.chart.bubbleMinimumSize">10</option>
+        <option name="charting.chart.bubbleSizeBy">area</option>
+        <option name="charting.chart.nullValueMode">gaps</option>
+        <option name="charting.chart.showDataLabels">none</option>
+        <option name="charting.chart.sliceCollapsingThreshold">0.01</option>
+        <option name="charting.chart.stackMode">default</option>
+        <option name="charting.chart.style">shiny</option>
+        <option name="charting.drilldown">none</option>
+        <option name="charting.layout.splitSeries">0</option>
+        <option name="charting.layout.splitSeries.allowIndependentYRanges">0</option>
+        <option name="charting.legend.labelStyle.overflowMode">ellipsisMiddle</option>
+        <option name="charting.legend.mode">standard</option>
+        <option name="charting.legend.placement">right</option>
+        <option name="charting.lineWidth">2</option>
+        <option name="trellis.enabled">0</option>
+        <option name="trellis.scales.shared">1</option>
+        <option name="trellis.size">medium</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Suspicious PowerShell Activity</title>
+      <table>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| search EventID=1
+| rex field=_raw "&lt;Data Name='Image'&gt;(?&lt;Image&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='ParentImage'&gt;(?&lt;ParentImage&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='CommandLine'&gt;(?&lt;CommandLine&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='User'&gt;(?&lt;User&gt;[^&lt;]+)&lt;/Data&gt;"
+| where match(Image,"(?i)powershell\.exe$")
+| eval ExpectedSplunk=if(lower(Image)="c:\\program files\\splunkuniversalforwarder\\bin\\splunk-powershell.exe" AND lower(ParentImage)="c:\\program files\\splunkuniversalforwarder\\bin\\splunkd.exe",1,0)
+| where ExpectedSplunk=0
+| eval Severity="Medium"
+| eval MITRE_Technique="T1059.001"
+| table _time host User Image CommandLine ParentImage Severity MITRE_Technique
+| sort - _time</query>
+          <earliest>-7d@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="count">20</option>
+        <option name="dataOverlayMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="percentagesRow">false</option>
+        <option name="refresh.display">progressbar</option>
+        <option name="rowNumbers">false</option>
+        <option name="totalsRow">false</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Command Shell Discovery</title>
+      <table>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| search EventID=1
+| rex field=_raw "&lt;Data Name='Image'&gt;(?&lt;Image&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='CommandLine'&gt;(?&lt;CommandLine&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='User'&gt;(?&lt;User&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='ParentImage'&gt;(?&lt;ParentImage&gt;[^&lt;]+)&lt;/Data&gt;"
+| where match(Image,"(?i)cmd\.exe$$")
+| where match(CommandLine,"(?i)\b(whoami|hostname|ipconfig|netstat|systeminfo|net user|dir)\b")
+| eval Severity="Medium"
+| eval MITRE_Technique="T1059.003"
+| table _time host User Image CommandLine ParentImage Severity MITRE_Technique
+| sort - _time</query>
+          <earliest>-7d@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="count">20</option>
+        <option name="dataOverlayMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="percentagesRow">false</option>
+        <option name="rowNumbers">false</option>
+        <option name="totalsRow">false</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Suspicious Script-Based Network Connections</title>
+      <table>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| search EventID=3
+| rex field=_raw "&lt;Data Name='Image'&gt;(?&lt;Image&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='User'&gt;(?&lt;User&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='DestinationIp'&gt;(?&lt;DestinationIp&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='DestinationPort'&gt;(?&lt;DestinationPort&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='Protocol'&gt;(?&lt;Protocol&gt;[^&lt;]+)&lt;/Data&gt;"
+| where match(Image,"(?i)(powershell|pwsh|wscript|cscript|mshta)\.exe$$")
+| eval Severity="Medium"
+| table _time host User Image DestinationIp DestinationPort Protocol Severity
+| sort - _time</query>
+          <earliest>-7d@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="count">20</option>
+        <option name="dataOverlayMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="percentagesRow">false</option>
+        <option name="rowNumbers">false</option>
+        <option name="totalsRow">false</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Encoded PowerShell Execution</title>
+      <table>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| search EventID=1
+| rex field=_raw "&lt;Data Name='Image'&gt;(?&lt;Image&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='CommandLine'&gt;(?&lt;CommandLine&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='User'&gt;(?&lt;User&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='ParentImage'&gt;(?&lt;ParentImage&gt;[^&lt;]+)&lt;/Data&gt;"
+| where match(Image,"(?i)(powershell|pwsh)\.exe$$")
+| where match(CommandLine,"(?i)\s-(enc|encodedcommand|e)\s+")
+| eval Severity="High"
+| eval MITRE_Technique="T1059.001"
+| table _time host User Image CommandLine ParentImage Severity MITRE_Technique
+| sort - _time</query>
+          <earliest>-7d@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="count">20</option>
+        <option name="dataOverlayMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="percentagesRow">false</option>
+        <option name="rowNumbers">false</option>
+        <option name="totalsRow">false</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Suspicious System and Network Discovery</title>
+      <table>
+        <search>
+          <query>index=main source="*Sysmon*"
+| rex field=_raw "&lt;EventID&gt;(?&lt;EventID&gt;\d+)&lt;/EventID&gt;"
+| search EventID=1
+| rex field=_raw "&lt;Data Name='Image'&gt;(?&lt;Image&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='CommandLine'&gt;(?&lt;CommandLine&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='User'&gt;(?&lt;User&gt;[^&lt;]+)&lt;/Data&gt;"
+| rex field=_raw "&lt;Data Name='ParentImage'&gt;(?&lt;ParentImage&gt;[^&lt;]+)&lt;/Data&gt;"
+| where match(Image,"(?i)(systeminfo|ipconfig|netstat)\.exe$$")
+| eval Severity="Medium"
+| eval MITRE_Technique=case(match(Image,"(?i)systeminfo\.exe$$"),"T1082",match(Image,"(?i)ipconfig\.exe$$"),"T1016",match(Image,"(?i)netstat\.exe$$"),"T1049")
+| eval Detection_Name="Suspicious System and Network Discovery"
+| table _time host User Image CommandLine ParentImage Severity MITRE_Technique Detection_Name
+| sort - _time</query>
+          <earliest>-7d@h</earliest>
+          <latest>now</latest>
+          <sampleRatio>1</sampleRatio>
+        </search>
+        <option name="count">20</option>
+        <option name="dataOverlayMode">none</option>
+        <option name="drilldown">none</option>
+        <option name="percentagesRow">false</option>
+        <option name="rowNumbers">false</option>
+        <option name="totalsRow">false</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>
